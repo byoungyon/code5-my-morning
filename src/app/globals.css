@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --morning: #f7f3ec;
+  --card: #fffdfb;
+  --line: rgba(86, 64, 40, 0.1);
+  --accent: #7d5c3a;
+  --muted: #6a5f55;
+  --ink: #241c17;
+  --frame: #e6ddd0;
+  --paper: #fbf6ef;
+  --flap: #f3e6d4;
+  --font-pretendard: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-pretendard);
+  --color-morning: var(--morning);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+  --color-frame: var(--frame);
+  --color-paper: var(--paper);
+  --color-flap: var(--flap);
+}
+
+html {
+  background: #f8f4ee;
+}
+
+body {
+  background: #e6ddd0;
+  color: var(--ink);
+  font-family: var(--font-pretendard);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: #eadcc8;
+  color: var(--ink);
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.safe-pad {
+  padding-top: max(1.5rem, env(safe-area-inset-top));
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+}
+
+.paper-stage {
+  background:
+    radial-gradient(130% 36% at 50% -6%, rgba(255, 250, 242, 0.98) 0%, rgba(247, 243, 236, 0) 62%),
+    linear-gradient(180deg, #f8f4ee 0%, #f3eee6 100%);
+}
+
+.sheet {
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, #fffdfb 0%, #fffaf5 100%);
+  border: 1px solid rgba(86, 64, 40, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 1px 1px rgba(70, 48, 24, 0.03),
+    0 18px 36px -26px rgba(62, 42, 22, 0.45);
+}
+
+.mark {
+  display: flex;
+  height: 1.75rem;
+  width: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #f4eadc;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px rgba(125, 92, 58, 0.08);
+}
+
+.seal {
+  position: relative;
+  display: flex;
+  height: 4.5rem;
+  width: 4.5rem;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(125, 92, 58, 0.28);
+  background: radial-gradient(circle at 38% 32%, #fffdf9 0%, #f4eadc 78%);
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 252, 248, 0.85),
+    0 10px 18px -14px rgba(70, 46, 22, 0.55);
+}
+
+.sentence {
+  text-align: justify;
+  text-justify: inter-character;
+  word-break: break-all;
+  line-break: anywhere;
+}
+
+.seal::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  border: 1px solid rgba(125, 92, 58, 0.22);
+}
